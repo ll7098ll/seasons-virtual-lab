@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>계절의 변화 가상 실험실 | 초등 과학 6-2</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀️</text></svg>">
+</head>
+<body>
+
+  <!-- ===============================================================
+       Slim Integrated Header (46px)
+       =============================================================== -->
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="badge-grade">초등 과학 6-2</span>
+      <h1>☀️ 계절의 변화 가상 실험실</h1>
+    </div>
+
+    <!-- Navigation Tabs (Integrated in Header) -->
+    <nav class="nav-tabs-wrapper">
+      <button class="nav-tab-btn active" data-tab="lab1" title="1. 태양 고도 측정기">
+        <span class="tab-num">1</span>
+        <span>태양 고도 측정</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="lab2" title="2. 고도·그림자·기온">
+        <span class="tab-num">2</span>
+        <span>고도 · 그림자 · 기온</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="lab3" title="3. 계절별 남중고도와 낮의 길이">
+        <span class="tab-num">3</span>
+        <span>계절별 남중고도</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="lab4" title="4. 고도와 태양 에너지양">
+        <span class="tab-num">4</span>
+        <span>태양 에너지양</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="lab5" title="5. 계절 변화의 원인">
+        <span class="tab-num">5</span>
+        <span>계절 변화의 까닭</span>
+      </button>
+    </nav>
+
+    <div class="header-tools">
+      <button class="btn-header-tool highlight" id="btn-open-workbook" title="실험관찰 정리 퀴즈 활동지">
+        <span>📝 활동지</span>
+      </button>
+      <button class="btn-header-tool" id="btn-tts-guide" title="교과서 핵심 음성 듣기">
+        <span>🔊 안내</span>
+      </button>
+      <button class="btn-header-tool" id="btn-fullscreen" title="전체화면 토글">
+        <span>⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===============================================================
+       Main Dashboard (No-Scroll Viewport 100vh - 46px)
+       =============================================================== -->
+  <main class="app-main">
+
+    <!-- -------------------------------------------------------------
+         [실험 1] 태양 고도 측정 가상 교구
+         ------------------------------------------------------------- -->
+    <section class="lab-panel active" id="panel-lab1">
+      <!-- Left: Interactive Canvas Stage -->
+      <div class="stage-card">
+        <div class="stage-top-bar">
+          <div class="stage-title">
+            <span>☀️ 가상 태양 고도 측정기</span>
+            <span class="stage-book-tag">과학 14~15쪽 | 실관 6~8쪽</span>
+          </div>
+          <div class="stage-actions">
+            <button class="btn-header-tool" id="btn-snap-protractor" style="background:#2563eb; color:#fff; border-color:#1d4ed8;">
+              <span>🎯 각도기를 그림자 끝에 맞추기</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage-canvas-wrapper">
+          <canvas id="canvas-lab1" class="interactive-canvas"></canvas>
+          <div class="canvas-floating-tip">
+            <span>💡 <strong>태양</strong> 또는 <strong>각도기</strong>를 직접 마우스/터치로 드래그해 보세요!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real-time HUD Sidebar -->
+      <aside class="sidebar-hud">
+        <div class="hud-section-title">
+          <span>📊 실시간 측정값</span>
+          <span style="font-size:0.7rem; color:#64748b;">(서울 9월 23일 기준)</span>
+        </div>
+
+        <!-- Prominent Metric Cards -->
+        <div class="hud-metric-grid">
+          <div class="hud-metric-card metric-alt">
+            <div class="metric-label">☀️ 태양 고도(각도)</div>
+            <div class="metric-val" id="lab1-alt-val">53.0°</div>
+          </div>
+          <div class="hud-metric-card metric-shadow">
+            <div class="metric-label">📏 그림자 길이</div>
+            <div class="metric-val" id="lab1-shadow-val">7.5 cm</div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="hud-control-box">
+          <div class="control-row">
+            <span>태양 고도 조절</span>
+            <span class="val-pill" id="lab1-slider-pill">53.0°</span>
+          </div>
+          <input type="range" id="lab1-alt-slider" class="hud-slider" min="15" max="85" step="0.5" value="53.0">
+
+          <div class="control-row" style="margin-top:2px;">
+            <span>수수깡 막대 길이</span>
+            <span class="val-pill" id="lab1-stick-display">10 cm</span>
+          </div>
+          <div class="btn-group-row">
+            <button class="btn-toggle-chip btn-stick-len" data-len="5">5 cm</button>
+            <button class="btn-toggle-chip btn-stick-len active" data-len="10">10 cm (표준)</button>
+            <button class="btn-toggle-chip btn-stick-len" data-len="15">15 cm</button>
+          </div>
+
+          <label style="font-size:0.75rem; display:flex; align-items:center; gap:6px; cursor:pointer; color:#475569; margin-top:2px;">
+            <input type="checkbox" id="lab1-helper-toggle" checked style="accent-color:#2563eb;">
+            <span>각도 호 및 보조선 표시</span>
+          </label>
+        </div>
+
+        <!-- Magnifier Lens View -->
+        <div class="hud-magnifier-box">
+          <div class="hud-lens-view" id="lab1-zoom-lens-container" title="클릭하여 모드 전환 (눈금 확대 ↔ 전체 각도기)">
+            <canvas id="canvas-lab1-zoom" class="lens-canvas"></canvas>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.76rem; font-weight:800; color:#1e293b;">눈금 정밀 확대경</span>
+              <button type="button" id="btn-toggle-zoom-mode" style="background:#e2e8f0; border:none; padding:2px 6px; border-radius:4px; font-size:0.68rem; font-weight:700; cursor:pointer;">전환</button>
+            </div>
+            <div style="font-size:0.68rem; color:#64748b; margin-top:1px;" id="lab1-zoom-desc">실이 가리키는 각도 눈금</div>
+            <div style="font-size:1.15rem; font-weight:900; color:#e11d48; margin-top:1px;" id="lab1-measured-val">53.0°</div>
+          </div>
+        </div>
+
+        <!-- Compact Reference Table -->
+        <div class="hud-section-title">
+          <span>📋 『실험관찰』 8쪽 기록값</span>
+        </div>
+        <table class="hud-mini-table">
+          <thead>
+            <tr>
+              <th>막대 길이</th>
+              <th>태양 고도(°)</th>
+              <th>그림자(cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="wb1-row-10" class="selected">
+              <td><strong>10 cm (표준)</strong></td>
+              <td id="wb1-disp-alt-10">53.0°</td>
+              <td id="wb1-disp-shadow-10">7.5 cm</td>
+            </tr>
+            <tr id="wb1-row-5">
+              <td>5 cm</td>
+              <td id="wb1-disp-alt-5">53.0°</td>
+              <td id="wb1-disp-shadow-5">3.8 cm</td>
+            </tr>
+            <tr id="wb1-row-15">
+              <td>15 cm</td>
+              <td id="wb1-disp-alt-15">53.0°</td>
+              <td id="wb1-disp-shadow-15">11.3 cm</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Micro Insight Badge -->
+        <div class="hud-info-badge">
+          💡 <strong>핵심 발견:</strong> 막대 길이가 달라져도 <strong>태양 고도는 변하지 않으며</strong>, 막대가 길어질수록 <strong>그림자만 길어집니다</strong>.
+        </div>
+      </aside>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         [실험 2] 하루 동안 태양 고도, 그림자 길이, 기온의 관계
+         ------------------------------------------------------------- -->
+    <section class="lab-panel" id="panel-lab2">
+      <!-- Left: Interactive Sky View & Collapsible Bottom Drawer -->
+      <div class="stage-card">
+        <div class="stage-top-bar">
+          <div class="stage-title">
+            <span>☀️ 하루 동안 태양 일주 운동 & 3D 그림자</span>
+            <span class="stage-book-tag">과학 16~19쪽 | 실관 8~11쪽</span>
+          </div>
+          <div class="stage-actions">
+            <button class="btn-header-tool" id="lab2-play-btn" style="background:#2563eb; color:#fff; border-color:#1d4ed8;">
+              <span>▶ 하루 연속 재생</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage-canvas-wrapper">
+          <canvas id="canvas-lab2-sky" class="interactive-canvas"></canvas>
+          <div class="canvas-floating-tip">
+            <span>💡 <strong>태양</strong>이나 <strong>일주 호(시각)</strong>를 직접 마우스/터치로 드래그해 보세요!</span>
+          </div>
+          
+          <!-- Collapsible Drawer Toggle Button -->
+          <button class="drawer-toggle-chip" id="btn-toggle-lab2-graph" type="button">
+            <span>📊 종합 꺾은선그래프 (모눈종이 겹쳐보기)</span>
+            <span class="chip-arrow">▲</span>
+          </button>
+
+          <!-- Slide-Up Bottom Drawer Graph -->
+          <div class="graph-bottom-drawer" id="lab2-graph-content">
+            <div class="drawer-header">
+              <div class="drawer-title">
+                <span>📊 투명 모눈종이 겹쳐보기 꺾은선그래프</span>
+                <span style="font-size:0.72rem; color:#64748b;">(클릭하여 시각 이동)</span>
+              </div>
+              <div class="drawer-toolbar">
+                <label class="layer-toggle-chip chip-alt">
+                  <input type="checkbox" id="chk-layer-alt" checked>
+                  <span>🔴 태양 고도</span>
+                </label>
+                <label class="layer-toggle-chip chip-shadow">
+                  <input type="checkbox" id="chk-layer-shadow" checked>
+                  <span>🟢 그림자 길이</span>
+                </label>
+                <label class="layer-toggle-chip chip-temp">
+                  <input type="checkbox" id="chk-layer-temp" checked>
+                  <span>🔵 기온</span>
+                </label>
+                <button type="button" class="btn-drawer-close" id="btn-close-lab2-drawer" title="그래프 접기">✕</button>
+              </div>
+            </div>
+            <div class="drawer-body">
+              <canvas id="canvas-lab2-graph" class="graph-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real-time HUD Sidebar -->
+      <aside class="sidebar-hud">
+        <div class="hud-section-title">
+          <span>⏱ 측정 시각 조절</span>
+          <span class="val-pill" id="lab2-time-val" style="background:#eff6ff; color:#1d4ed8; font-size:0.85rem;">12:30</span>
+        </div>
+
+        <div class="hud-control-box">
+          <div class="control-row">
+            <span>시각 이동 (1시간 간격)</span>
+            <span style="font-size:0.72rem; color:#64748b;">09:30 ~ 15:30</span>
+          </div>
+          <input type="range" id="lab2-time-slider" class="hud-slider" min="0" max="6" step="0.01" value="3">
+        </div>
+
+        <!-- 3 Core Metrics Grid -->
+        <div class="hud-metric-grid triple">
+          <div class="hud-metric-card metric-alt">
+            <div class="metric-label">🔴 태양 고도</div>
+            <div class="metric-val" id="lab2-cur-alt">53.0°</div>
+          </div>
+          <div class="hud-metric-card metric-shadow">
+            <div class="metric-label">🟢 그림자</div>
+            <div class="metric-val" id="lab2-cur-shadow">7.5 cm</div>
+          </div>
+          <div class="hud-metric-card metric-temp">
+            <div class="metric-label">🔵 기온</div>
+            <div class="metric-val" id="lab2-cur-temp">27.4 °C</div>
+          </div>
+        </div>
+
+        <!-- Compact Status Description -->
+        <div id="lab2-desc-box" class="hud-info-badge">
+          ★ <strong>태양 남중(12:30):</strong> 하루 중 고도 최고(53.0°), 그림자 최단(7.5cm)
+        </div>
+
+        <!-- Compact Reference Table -->
+        <div class="hud-section-title">
+          <span>📋 『실험관찰』 9쪽 측정 일람표</span>
+        </div>
+        <table class="hud-mini-table" id="lab2-data-table">
+          <thead>
+            <tr>
+              <th>시각</th>
+              <th>고도(°)</th>
+              <th>그림자(cm)</th>
+              <th>기온(°C)</th>
+            </tr>
+          </thead>
+          <tbody id="lab2-data-tbody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+
+        <div class="hud-info-badge" style="border-left-color:#0284c7;">
+          💡 <strong>핵심 발견 (2시간 시차):</strong><br>
+          • <strong>고도 최고 시각:</strong> 12:30 (53.0°)<br>
+          • <strong>기온 최고 시각:</strong> 14:30 (28.3℃) — 지표면과 공기가 데워지는 데 약 2시간 걸림!
+        </div>
+      </aside>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         [실험 3] 계절별 남중 고도와 낮의 길이
+         ------------------------------------------------------------- -->
+    <section class="lab-panel" id="panel-lab3">
+      <!-- Left: 3D Celestial Dome & Collapsible Bottom Drawer -->
+      <div class="stage-card">
+        <div class="stage-top-bar">
+          <div class="stage-title">
+            <span>🌐 계절별 크리스탈 천구 돔 (봄/가을·여름·겨울 궤적)</span>
+            <span class="stage-book-tag">과학 20~21쪽 | 실관 12~13쪽</span>
+          </div>
+          <div class="stage-actions">
+            <button class="btn-header-tool" id="lab3-play-btn" style="background:#2563eb; color:#fff; border-color:#1d4ed8;">
+              <span>▶ 하루 일주 운동 재생</span>
+            </button>
+            <label style="font-size:0.75rem; display:flex; align-items:center; gap:5px; cursor:pointer; color:#475569;">
+              <input type="checkbox" id="chk-all-tracks" checked style="accent-color:#2563eb;">
+              <span>모든 계절 궤적 함께 보기</span>
+            </label>
+          </div>
+        </div>
+        <div class="stage-canvas-wrapper">
+          <canvas id="canvas-lab3-dome" class="interactive-canvas"></canvas>
+          <div class="canvas-floating-tip">
+            <span>💡 <strong>태양</strong>을 마우스로 직접 드래그하거나 <strong>[▶ 하루 일주 운동 재생]</strong> 버튼을 눌러보세요!</span>
+          </div>
+
+          <!-- Drawer Toggle Button -->
+          <button class="drawer-toggle-chip" id="btn-toggle-lab3-graph" type="button">
+            <span>📈 12개월 남중 고도 & 낮의 길이 꺾은선그래프</span>
+            <span class="chip-arrow">▲</span>
+          </button>
+
+          <!-- Slide-Up Bottom Drawer Graph -->
+          <div class="graph-bottom-drawer" id="lab3-graph-content">
+            <div class="drawer-header">
+              <div class="drawer-title">
+                <span>📈 매월 21일 남중 고도(🔴) 및 낮의 길이(🔵) 꺾은선그래프</span>
+                <span style="font-size:0.72rem; color:#64748b;">(한국천문연구원 서울 표준)</span>
+              </div>
+              <button type="button" class="btn-drawer-close" id="btn-close-lab3-drawer" title="그래프 접기">✕</button>
+            </div>
+            <div class="drawer-body">
+              <canvas id="canvas-lab3-graph" class="graph-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real-time HUD Sidebar -->
+      <aside class="sidebar-hud">
+        <div class="hud-section-title">
+          <span id="lab3-cur-title">6월 21일 (하지 무렵)</span>
+          <span class="val-pill" id="lab3-season-badge" style="background:#fee2e2; color:#b91c1c;">여름</span>
+        </div>
+
+        <!-- Quick 4 Seasons Filter -->
+        <div class="btn-group-row">
+          <button class="btn-toggle-chip btn-season-quick" data-season="spring">봄 (3~5월)</button>
+          <button class="btn-toggle-chip btn-season-quick active" data-season="summer">여름 (6~8월)</button>
+          <button class="btn-toggle-chip btn-season-quick" data-season="autumn">가을 (9~11월)</button>
+          <button class="btn-toggle-chip btn-season-quick" data-season="winter">겨울 (12~2월)</button>
+        </div>
+
+        <!-- 12 Months Mini Grid -->
+        <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:4px;">
+          <button class="btn-toggle-chip btn-month-select" data-m="0" style="min-height:28px; font-size:0.72rem;">3월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="1" style="min-height:28px; font-size:0.72rem;">4월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="2" style="min-height:28px; font-size:0.72rem;">5월</button>
+          <button class="btn-toggle-chip btn-month-select active" data-m="3" style="min-height:28px; font-size:0.72rem;">6월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="4" style="min-height:28px; font-size:0.72rem;">7월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="5" style="min-height:28px; font-size:0.72rem;">8월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="6" style="min-height:28px; font-size:0.72rem;">9월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="7" style="min-height:28px; font-size:0.72rem;">10월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="8" style="min-height:28px; font-size:0.72rem;">11월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="9" style="min-height:28px; font-size:0.72rem;">12월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="10" style="min-height:28px; font-size:0.72rem;">1월</button>
+          <button class="btn-toggle-chip btn-month-select" data-m="11" style="min-height:28px; font-size:0.72rem;">2월</button>
+        </div>
+
+        <!-- Time of Day Slider Control -->
+        <div class="hud-control-box">
+          <div class="control-row">
+            <span>태양 위치 (시각 조절)</span>
+            <span class="val-pill" id="lab3-time-val" style="background:#eff6ff; color:#1d4ed8; font-size:0.85rem;">12:30 (남중)</span>
+          </div>
+          <input type="range" id="lab3-time-slider" class="hud-slider" min="5" max="20" step="0.1" value="12.5">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; color:#64748b; margin-top:4px;">
+            <span>05:00</span>
+            <button type="button" id="btn-snap-noon" style="border:1px solid #fca5a5; background:#fef2f2; color:#b91c1c; font-weight:700; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:0.7rem;">
+              🎯 12:30 (남중 맞추기)
+            </button>
+            <span>20:00</span>
+          </div>
+        </div>
+
+        <!-- Core Metrics Grid -->
+        <div class="hud-metric-grid" style="grid-template-columns: repeat(2, 1fr); gap:6px;">
+          <div class="hud-metric-card metric-alt">
+            <div class="metric-label">☀️ 현재 태양 고도</div>
+            <div class="metric-val" id="lab3-live-alt" style="font-size:1.15rem; color:#e11d48;">75.9°</div>
+            <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">(남중 고도: <span id="lab3-cur-alt">75.9°</span>)</div>
+          </div>
+          <div class="hud-metric-card metric-temp">
+            <div class="metric-label">⏳ 낮의 길이</div>
+            <div class="metric-val" id="lab3-cur-daylight" style="font-size:1.15rem;">14h 46m</div>
+            <div style="font-size:0.68rem; color:#64748b; margin-top:2px;" id="lab3-daylight-sub">1년 중 가장 긺</div>
+          </div>
+          <div class="hud-metric-card metric-shadow">
+            <div class="metric-label">📏 현재 그림자 길이</div>
+            <div class="metric-val" id="lab3-cur-shadow" style="font-size:1.15rem;">2.5 cm</div>
+            <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">(10cm 막대 기준)</div>
+          </div>
+          <div class="hud-metric-card" style="background:#f8fafc; border-left:3px solid #6366f1;">
+            <div class="metric-label">🧭 태양 방위</div>
+            <div class="metric-val" id="lab3-cur-azimuth" style="font-size:1.05rem; color:#4338ca;">정남 (남중)</div>
+            <div style="font-size:0.68rem; color:#64748b; margin-top:2px;" id="lab3-solar-status">태양 남중 시각</div>
+          </div>
+        </div>
+
+        <!-- 24h Day/Night Ratio Bar -->
+        <div class="hud-control-box">
+          <div class="control-row">
+            <span>24시간 낮과 밤의 비율</span>
+            <span id="lab3-cur-suntimes" style="font-size:0.7rem; color:#64748b;">일출 05:11 / 일몰 19:57</span>
+          </div>
+          <div class="hud-day-night-bar">
+            <div id="bar-daylight" class="bar-day" style="width:61%;">낮 ☀️ (14시간 46분)</div>
+            <div id="bar-night" class="bar-night" style="width:39%;">밤 🌙</div>
+          </div>
+        </div>
+
+        <!-- Compact Reference Table -->
+        <div class="hud-section-title">
+          <span>📋 『실험관찰』 12~13쪽 핵심 계절 비교</span>
+        </div>
+        <table class="hud-mini-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>남중 고도(°)</th>
+              <th>낮의 길이</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#fff1f2; font-weight:800;">
+              <td style="color:#b91c1c;">여름 (6월 하지)</td>
+              <td style="color:#e11d48;">75.9° (최고)</td>
+              <td style="color:#1d4ed8;">14시간 46분 (최장)</td>
+            </tr>
+            <tr style="background:#f0f9ff; font-weight:800;">
+              <td style="color:#0369a1;">겨울 (12월 동지)</td>
+              <td style="color:#0284c7;">29.0° (최저)</td>
+              <td style="color:#475569;">9시간 34분 (최단)</td>
+            </tr>
+            <tr>
+              <td>봄·가을 (춘추분)</td>
+              <td>약 52.5°</td>
+              <td>약 12시간</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="hud-info-badge">
+          💡 <strong>핵심 발견:</strong> 태양의 남중 고도가 높을수록 낮의 길이가 깁니다! (여름: 최고 고도 & 최장 낮)
+        </div>
+      </aside>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         [실험 4] 태양 고도와 태양 에너지양의 관계
+         ------------------------------------------------------------- -->
+    <section class="lab-panel" id="panel-lab4">
+      <!-- Left: Dark Lab Canvas Stage -->
+      <div class="stage-card">
+        <div class="stage-top-bar">
+          <div class="stage-title">
+            <span>🔦 암실 모형 실험실 (손전등 볼류메트릭 빔과 모눈종이 조도)</span>
+            <span class="stage-book-tag">과학 22~23쪽 | 실관 14~15쪽</span>
+          </div>
+          <div class="stage-actions">
+            <div class="view-toggle-group" id="lab4-view-group">
+              <button type="button" class="btn-view-toggle active" id="btn-lab4-view-dual" title="측면과 위에서 본 모습을 동시에 비교">
+                <span>🔲 동시 분할 뷰</span>
+              </button>
+              <button type="button" class="btn-view-toggle" id="btn-lab4-view-side" title="측면에서 관측 (손전등 각도와 광선)">
+                <span>👀 측면 시점</span>
+              </button>
+              <button type="button" class="btn-view-toggle" id="btn-lab4-view-top" title="위에서 관측 (모눈종이 위 빛 면적과 그림자)">
+                <span>📐 위에서 보기 (탑뷰)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="stage-canvas-wrapper dark">
+          <canvas id="canvas-lab4" class="interactive-canvas"></canvas>
+          <div class="canvas-floating-tip">
+            <span>💡 <strong>손전등</strong>을 마우스/터치로 잡고 위아래로 회전시켜 보세요!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real-time HUD Sidebar -->
+      <aside class="sidebar-hud">
+        <div class="hud-section-title">
+          <span>🎛️ 손전등 비추기 각도 조절</span>
+          <span class="val-pill" id="lab4-angle-val">75°</span>
+        </div>
+
+        <input type="range" id="lab4-angle-slider" class="hud-slider" min="20" max="88" step="1" value="75">
+
+        <div class="btn-group-row">
+          <button class="btn-toggle-chip active" id="btn-preset-summer">여름 모형 (75°)</button>
+          <button class="btn-toggle-chip" id="btn-preset-mid">봄·가을 (50°)</button>
+          <button class="btn-toggle-chip" id="btn-preset-winter">겨울 모형 (25°)</button>
+        </div>
+
+        <!-- Smartphone Digital Lux App Card -->
+        <div class="hud-phone-card">
+          <div class="phone-lux-sub">📱 스마트폰 조도 센서 측정값</div>
+          <div class="phone-lux-big" id="phone-lux-num">1,780</div>
+          <div class="phone-lux-sub" style="color:#4ade80;">● Lux (빛의 세기 측정 중)</div>
+        </div>
+
+        <!-- 3 Core Metrics Grid -->
+        <div class="hud-metric-grid triple">
+          <div class="hud-metric-card metric-shadow">
+            <div class="metric-label">📏 막대 그림자</div>
+            <div class="metric-val" id="lab4-shadow-val">2.7 cm</div>
+          </div>
+          <div class="hud-metric-card metric-lux">
+            <div class="metric-label">💡 빛의 세기</div>
+            <div class="metric-val" id="lab4-lux-val" style="font-size:1.15rem;">1,780 L</div>
+          </div>
+          <div class="hud-metric-card metric-alt">
+            <div class="metric-label">📐 퍼진 면적</div>
+            <div class="metric-val" id="lab4-grid-val" style="font-size:1.15rem;">약 12칸</div>
+          </div>
+        </div>
+
+        <!-- Compact Reference Table -->
+        <div class="hud-section-title">
+          <span>📋 『실험관찰』 14~15쪽 각도 비교</span>
+        </div>
+        <table class="hud-mini-table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>각도 큼 (여름)</th>
+              <th>각도 작음 (겨울)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>빛의 세기(Lux)</td>
+              <td><strong style="color:#e11d48;">약 1,780 Lux (강함)</strong></td>
+              <td><strong style="color:#0284c7;">약 520 Lux (약함)</strong></td>
+            </tr>
+            <tr>
+              <td>빛이 퍼진 면적</td>
+              <td>좁음 (빛 집중)</td>
+              <td>넓음 (빛 분산)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="hud-info-badge">
+          💡 <strong>핵심 개념 매칭:</strong><br>
+          • <strong>손전등 각도</strong> ↔ 태양 고도<br>
+          • <strong>센서가 받는 빛의 세기</strong> ↔ 지표면이 받는 태양 에너지양
+        </div>
+      </aside>
+    </section>
+
+    <!-- -------------------------------------------------------------
+         [실험 5] 계절의 변화 원인 (지구 자전축 기울기와 공전)
+         ------------------------------------------------------------- -->
+    <section class="lab-panel" id="panel-lab5">
+      <!-- Left: Orbit Canvas & Korea Tangent Dual Stage -->
+      <div class="stage-card">
+        <div class="stage-top-bar">
+          <div class="stage-title">
+            <span>🪐 지구본 공전 궤도 & 우리나라(서울) 관측 듀얼 뷰</span>
+            <span class="stage-book-tag">과학 24~27쪽 | 실관 16~17쪽</span>
+          </div>
+          <div class="stage-actions">
+            <button class="btn-header-tool" id="lab5-play-btn" style="background:#2563eb; color:#fff; border-color:#1d4ed8;">
+              <span>▶ 공전시키기</span>
+            </button>
+          </div>
+        </div>
+        <div class="stage-canvas-wrapper dark" style="display:flex; flex-direction:column;">
+          <!-- Top Orbit Canvas (58% height) -->
+          <div style="flex:1.4; width:100%; position:relative; min-height:0;">
+            <canvas id="canvas-lab5-orbit" class="interactive-canvas"></canvas>
+            <div class="canvas-floating-tip">
+              <span>💡 가·나·다·라 중 원하는 위치를 클릭하거나 우측 버튼을 눌러보세요!</span>
+            </div>
+          </div>
+          <!-- Bottom Korea Tangent Canvas (42% height) -->
+          <div style="flex:1; width:100%; min-height:120px; border-top:1.5px solid #334155; background:#0b1120; position:relative;">
+            <div style="position:absolute; top:6px; left:12px; font-size:0.75rem; font-weight:800; color:#38bdf8; z-index:2;">
+              🇰🇷 우리나라(서울 37.5°N) 위치 그림자 판 클로즈업
+            </div>
+            <canvas id="canvas-lab5-korea" class="interactive-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real-time HUD Sidebar -->
+      <aside class="sidebar-hud">
+        <div class="hud-section-title">
+          <span>⚙️ 자전축 조건 선택</span>
+        </div>
+        <div class="btn-group-row">
+          <button class="btn-toggle-chip active" id="btn-mode-tilted">🌍 23.5° 기울어짐 (실제)</button>
+          <button class="btn-toggle-chip" id="btn-mode-vertical">🌐 수직 0° (가상)</button>
+        </div>
+
+        <div class="hud-section-title" style="margin-top:2px;">
+          <span>📍 공전 위치 선택 (시계 반대 방향)</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:4px;">
+          <button class="btn-toggle-chip btn-pos-select" data-pos="ga">가 (북쪽 / 봄)</button>
+          <button class="btn-toggle-chip btn-pos-select active" data-pos="na">나 (서쪽 / 여름 하지)</button>
+          <button class="btn-toggle-chip btn-pos-select" data-pos="da">다 (남쪽 / 가을)</button>
+          <button class="btn-toggle-chip btn-pos-select" data-pos="ra">라 (동쪽 / 겨울 동지)</button>
+        </div>
+
+        <!-- Position Metrics Card -->
+        <div class="hud-control-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:800; font-size:0.9rem; color:#1e293b;" id="lab5-pos-title">나 위치 (서쪽)</span>
+            <span class="val-pill" id="lab5-pos-season" style="background:#fee2e2; color:#b91c1c;">여름 (하지)</span>
+          </div>
+          <div class="hud-metric-grid triple" style="margin-top:4px;">
+            <div class="hud-metric-card metric-alt">
+              <div class="metric-label">남중 고도</div>
+              <div class="metric-val" id="lab5-pos-alt" style="font-size:1.25rem;">76.0°</div>
+            </div>
+            <div class="hud-metric-card metric-shadow">
+              <div class="metric-label">그림자</div>
+              <div class="metric-val" id="lab5-pos-shadow" style="font-size:1.25rem;">2.5 cm</div>
+            </div>
+            <div class="hud-metric-card metric-temp">
+              <div class="metric-label">에너지양</div>
+              <div class="metric-val" id="lab5-pos-energy" style="font-size:1.25rem;">많음</div>
+            </div>
+          </div>
+          <div style="font-size:0.75rem; color:#475569; text-align:center; margin-top:2px;">
+            예상 낮의 길이: <strong id="lab5-pos-daylight" style="color:#2563eb;">14시간 46분</strong>
+          </div>
+        </div>
+
+        <!-- Compact Reference Table -->
+        <div class="hud-section-title">
+          <span>📋 『실험관찰』 16~17쪽 위치별 측정값</span>
+        </div>
+        <table class="hud-mini-table">
+          <thead>
+            <tr>
+              <th>위치 (계절)</th>
+              <th>기울어짐(23.5°)</th>
+              <th>수직(0°)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="wb5-row-ga">
+              <td>가 (봄)</td>
+              <td>고도 52.5° / 7.8cm</td>
+              <td>고도 52.5° / 7.8cm</td>
+            </tr>
+            <tr id="wb5-row-na" class="selected">
+              <td><strong>나 (여름 하지)</strong></td>
+              <td><strong style="color:#e11d48;">고도 76.0° / 2.5cm</strong></td>
+              <td>고도 52.5° / 7.8cm</td>
+            </tr>
+            <tr id="wb5-row-da">
+              <td>다 (가을)</td>
+              <td>고도 52.5° / 7.8cm</td>
+              <td>고도 52.5° / 7.8cm</td>
+            </tr>
+            <tr id="wb5-row-ra">
+              <td>라 (겨울 동지)</td>
+              <td><strong style="color:#0284c7;">고도 29.0° / 18.0cm</strong></td>
+              <td>고도 52.5° / 7.8cm</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="hud-info-badge">
+          💡 <strong>핵심 결론:</strong><br>
+          지구의 <strong>자전축이 23.5° 기울어진 채 태양 주위를 공전</strong>하기 때문에 태양의 남중 고도가 변하여 <strong>계절의 변화</strong>가 생깁니다!
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- Digital Workbook Modal -->
+  <div class="modal-backdrop" id="workbook-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-card-header">
+        <h2>📝 초등 과학 6-2 1단원 『실험관찰』 단원 정리 활동지</h2>
+        <button class="btn-drawer-close" id="btn-close-workbook" style="font-size:1.5rem;">&times;</button>
+      </div>
+      <div class="modal-card-body">
+        <div id="workbook-quiz-list"></div>
+      </div>
+      <div class="modal-card-footer">
+        <button class="btn-toggle-chip active" id="btn-workbook-check" style="padding:6px 16px;"><span>✓ 정답 확인하기</span></button>
+        <button class="btn-toggle-chip" id="btn-workbook-reset" style="padding:6px 16px; margin-left:6px;"><span>↻ 다시 풀기</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message Element -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/lab1_altitude.js"></script>
+  <script src="js/lab2_daily_change.js"></script>
+  <script src="js/lab3_seasonal_altitude.js"></script>
+  <script src="js/lab4_solar_energy.js"></script>
+  <script src="js/lab5_season_cause.js"></script>
+  <script src="js/workbook.js"></script>
+
+  <!-- App Bootstrap Script -->
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast-container');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      let lab1 = new Lab1Altitude();
+      let lab2 = null;
+      let lab3 = null;
+      let lab4 = null;
+      let lab5 = null;
+
+      const tabBtns = document.querySelectorAll('.nav-tab-btn');
+      const panels = document.querySelectorAll('.lab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const targetTab = btn.dataset.tab;
+          panels.forEach(p => {
+            if (p.id === `panel-${targetTab}`) {
+              p.classList.add('active');
+            } else {
+              p.classList.remove('active');
+            }
+          });
+
+          if (targetTab === 'lab1' && lab1) lab1.resizeCanvas();
+          if (targetTab === 'lab2') {
+            if (!lab2) lab2 = new Lab2DailyChange();
+            else lab2.resizeCanvases();
+            requestAnimationFrame(() => {
+              if (lab2) {
+                lab2.resizeCanvases();
+                lab2.render();
+              }
+            });
+          }
+          if (targetTab === 'lab3') {
+            if (!lab3) lab3 = new Lab3SeasonalAltitude();
+            else lab3.resizeCanvases();
+          }
+          if (targetTab === 'lab4') {
+            if (!lab4) lab4 = new Lab4SolarEnergy();
+            else lab4.resizeCanvas();
+            requestAnimationFrame(() => {
+              if (lab4) {
+                lab4.resizeCanvas();
+                lab4.render();
+              }
+            });
+          }
+          if (targetTab === 'lab5') {
+            if (!lab5) lab5 = new Lab5SeasonCause();
+            else lab5.resizeCanvases();
+          }
+        });
+      });
+
+      // URL parameter and hash routing for direct capture/testing
+      const urlParams = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.replace('#', '');
+      const tabParam = urlParams.get('tab') || hash;
+      if (tabParam) {
+        const btn = document.querySelector(`.nav-tab-btn[data-tab="${tabParam}"]`);
+        if (btn) btn.click();
+      }
+      if (urlParams.get('alt') && lab1) {
+        lab1.targetAltitude = parseFloat(urlParams.get('alt'));
+        lab1.altitude = lab1.targetAltitude;
+        lab1.updateMetrics();
+        lab1.render();
+      }
+      if (urlParams.get('graph') === '1') {
+        const curTab = tabParam || 'lab2';
+        const gBtn = document.getElementById(`btn-toggle-${curTab}-graph`);
+        if (gBtn) gBtn.click();
+      }
+
+      // Digital Workbook Modal Handling
+      let workbook = null;
+      const wbModal = document.getElementById('workbook-modal');
+      const btnOpenWb = document.getElementById('btn-open-workbook');
+      const btnCloseWb = document.getElementById('btn-close-workbook');
+
+      function openWorkbook() {
+        if (!workbook) workbook = new Workbook();
+        if (wbModal) wbModal.style.display = 'flex';
+      }
+
+      function closeWorkbook() {
+        if (wbModal) wbModal.style.display = 'none';
+      }
+
+      if (btnOpenWb) btnOpenWb.addEventListener('click', openWorkbook);
+      if (btnCloseWb) btnCloseWb.addEventListener('click', closeWorkbook);
+      if (wbModal) {
+        wbModal.addEventListener('click', (e) => {
+          if (e.target === wbModal) closeWorkbook();
+        });
+      }
+
+      const fullBtn = document.getElementById('btn-fullscreen');
+      if (fullBtn) {
+        fullBtn.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => console.log('Fullscreen error', err));
+            fullBtn.innerHTML = '<span>✕</span>';
+          } else {
+            document.exitFullscreen();
+            fullBtn.innerHTML = '<span>⛶</span>';
+          }
+        });
+      }
+
+      const ttsBtn = document.getElementById('btn-tts-guide');
+      if (ttsBtn && 'speechSynthesis' in window) {
+        ttsBtn.addEventListener('click', () => {
+          const activePanel = document.querySelector('.lab-panel.active');
+          let textToRead = '계절의 변화 가상 실험실입니다.';
+          if (activePanel) {
+            const badge = activePanel.querySelector('.hud-info-badge');
+            if (badge) textToRead = badge.textContent;
+          }
+
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(textToRead);
+          utter.lang = 'ko-KR';
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+          showToast('🔊 핵심 안내를 읽어드립니다.');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

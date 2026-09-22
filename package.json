@@ -1,0 +1,12 @@
+{
+  "name": "seasons-virtual-lab",
+  "version": "1.0.0",
+  "description": "초등 과학 6-2 1단원 계절의 변화 가상 실험실",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["education", "science", "virtual-lab"],
+  "author": "",
+  "license": "ISC"
+}
