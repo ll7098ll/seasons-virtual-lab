@@ -1,15 +1,62 @@
-# ☀️ 계절의 변화 가상 실험실 (Seasons Virtual Lab)
+<div align="center">
 
-> **초등학교 6학년 2학기 과학 1단원 「계절의 변화」 디지털 인터랙티브 가상 실험실**  
-> 교과서 속 실험과 천문 개념을 웹 브라우저에서 직접 조작하고 관찰하며 원리를 체득할 수 있는 에듀테크 시뮬레이션 웹 애플리케이션입니다.
+![계절의 변화 가상 실험실 Banner](./docs/assets/banner.svg)
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/deploy-status?branch=main)](https://app.netlify.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Vanilla JS](https://img.shields.io/badge/JavaScript-Vanilla%20ES6+-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/ko/docs/Web/JavaScript)
-[![HTML5 Canvas](https://img.shields.io/badge/HTML5-Canvas%202D-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/ko/docs/Web/API/Canvas_API)
-[![Target](https://img.shields.io/badge/Curriculum-%EC%B4%88%EB%93%B1%20%EA%B3%BC%ED%95%99%206--2%201%EB%8B%A8%EC%9B%90-059669)](#-교육과정-연계)
+# 계절의 변화 가상 실험실
+
+**초등 6학년 과학 「계절의 변화」 태양 고도 · 그림자 · 남중고도 · 낮의 길이 인터랙티브 천문 실험실**  
+*Interactive Astronomy Virtual Lab for Seasons, Solar Altitude & Day Length*
+
+![HTML5](https://img.shields.io/badge/HTML5-Zero_Dependency-E34F26?style=flat-square&logo=html5&logoColor=white) ![Astronomy](https://img.shields.io/badge/Astronomy-5_Virtual_Labs-D97706?style=flat-square) ![Grade](https://img.shields.io/badge/Grade-초등_6학년_2학기-0284C7?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-D97706?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/seasons-virtual-lab/)
+
+[🌐 라이브 데모](https://ll7098ll.github.io/seasons-virtual-lab/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+
+</div>
 
 ---
+
+## ✨ 핵심 기능
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="교과서 5대 핵심 실험 완벽 구현" />
+      <strong>교과서 5대 핵심 실험 완벽 구현</strong><br/><br/>
+      태양 고도 측정, 하루 동안의 변화, 계절별 남중고도, 태양 에너지 면적 비교, 자전축 기울기(23.5°) 실험을 모두 수록했습니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="실시간 태양 고도·그림자·기온 상관 분석" />
+      <strong>실시간 태양 고도·그림자·기온 상관 분석</strong><br/><br/>
+      시간과 절기(춘분·하지·추분·동지)를 슬라이더로 움직이며 그림자 길이와 낮의 길이 변화를 즉시 비교합니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="단위 면적당 태양 에너지 직관 시각화" />
+      <strong>단위 면적당 태양 에너지 직관 시각화</strong><br/><br/>
+      빛의 입사각에 따라 지표면에 도달하는 태양 복사 에너지 밀도가 달라지는 원리를 애니메이션으로 증명합니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="내장형 탐구 워크북 & 무빌드 초고속 로드" />
+      <strong>내장형 탐구 워크북 & 무빌드 초고속 로드</strong><br/><br/>
+      의존성 없는 순수 HTML/CSS/JS 구조로 어떤 학교 기기에서도 1초 이내에 로드되며 워크북으로 학습을 정리합니다.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ 아키텍처 및 워크플로
+
+<div align="center">
+
+![계절의 변화 가상 실험실 Architecture & Workflow](./docs/assets/architecture.svg)
+
+</div>
+
+---
+
+## 📖 상세 안내 및 가이드
 
 ## 🌟 프로젝트 특징
 
