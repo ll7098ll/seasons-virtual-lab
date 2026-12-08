@@ -9,7 +9,7 @@
 
 ![HTML5](https://img.shields.io/badge/HTML5-Zero_Dependency-E34F26?style=flat-square&logo=html5&logoColor=white) ![Astronomy](https://img.shields.io/badge/Astronomy-5_Virtual_Labs-D97706?style=flat-square) ![Grade](https://img.shields.io/badge/Grade-초등_6학년_2학기-0284C7?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-D97706?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/seasons-virtual-lab/)
 
-[🌐 라이브 데모](https://ll7098ll.github.io/seasons-virtual-lab/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+[🌐 라이브 데모](https://ll7098ll.github.io/seasons-virtual-lab/) · [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-getting-started) · [📁 프로젝트 구조](#-프로젝트-구조)
 
 </div>
 
@@ -46,7 +46,7 @@
 
 ---
 
-## 🏗️ 아키텍처 및 워크플로
+## 🔄 아키텍처 및 워크플로
 
 <div align="center">
 
@@ -55,8 +55,6 @@
 </div>
 
 ---
-
-## 📖 상세 안내 및 가이드
 
 ## 🌟 프로젝트 특징
 
