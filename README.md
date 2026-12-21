@@ -7,7 +7,7 @@
 **초등 6학년 과학 「계절의 변화」 태양 고도 · 그림자 · 남중고도 · 낮의 길이 인터랙티브 천문 실험실**  
 *Interactive Astronomy Virtual Lab for Seasons, Solar Altitude & Day Length*
 
-![HTML5](https://img.shields.io/badge/HTML5-Zero_Dependency-E34F26?style=flat-square&logo=html5&logoColor=white) ![Astronomy](https://img.shields.io/badge/Astronomy-5_Virtual_Labs-D97706?style=flat-square) ![Grade](https://img.shields.io/badge/Grade-초등_6학년_2학기-0284C7?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-D97706?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/seasons-virtual-lab/)
+![HTML5](https://img.shields.io/badge/HTML5-Zero_Dependency-E34F26?style=flat-square&logo=html5&logoColor=white) ![Astronomy](https://img.shields.io/badge/Astronomy-5_Virtual_Labs-D97706?style=flat-square) ![Grade](https://img.shields.io/badge/Grade-초등_6학년_2학기-0284C7?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](./LICENSE) [![Deploy](https://github.com/ll7098ll/seasons-virtual-lab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ll7098ll/seasons-virtual-lab/actions/workflows/deploy-pages.yml) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-D97706?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/seasons-virtual-lab/)
 
 [🌐 라이브 데모](https://ll7098ll.github.io/seasons-virtual-lab/) · [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#-빠른-시작-getting-started) · [📁 프로젝트 구조](#-프로젝트-구조)
 
@@ -37,7 +37,7 @@
       빛의 입사각에 따라 지표면에 도달하는 태양 복사 에너지 밀도가 달라지는 원리를 애니메이션으로 증명합니다.
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="내장형 탐구 워크북 & 무빌드 초고속 로드" />
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="내장형 탐구 워크북 &amp; 무빌드 초고속 로드" />
       <strong>내장형 탐구 워크북 & 무빌드 초고속 로드</strong><br/><br/>
       의존성 없는 순수 HTML/CSS/JS 구조로 어떤 학교 기기에서도 1초 이내에 로드되며 워크북으로 학습을 정리합니다.
     </td>
@@ -86,7 +86,7 @@
 
 ```bash
 # 1) 저장소 복제 (Clone)
-git clone https://github.com/<your-username>/seasons-virtual-lab.git
+git clone https://github.com/ll7098ll/seasons-virtual-lab.git
 
 # 2) 디렉토리 이동
 cd seasons-virtual-lab
